@@ -62,14 +62,12 @@
   nixpkgs.config.android_sdk.accept_license = true;
   environment.systemPackages = with pkgs; [
     git
-    neovim
     wget
     just
     sbctl # security boot
     age # sops-nix 需要
     sops # 用于编辑加密文件
   ];
-  environment.variables.EDITOR = "nvim";
   # GameMode 通过 pkexec 调整 CPU governor 时会检查登录 shell 是否在 /etc/shells。
   environment.shells = [ pkgs.nushell ];
 
