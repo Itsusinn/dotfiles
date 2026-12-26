@@ -1,0 +1,3 @@
+[submodule "itsusinn-nixpkgs"]
+	path = itsusinn-nixpkgs
+	url = https://github.com/Itsusinn/itsusinn-nixpkgs
