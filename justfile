@@ -44,6 +44,7 @@ _deploy action message:
     fi
   fi
 
+# 更新 flake.lock 中的依赖版本。
 update:
   nix flake update
 
@@ -55,7 +56,7 @@ clean:
 gc:
   sudo nix store gc
 
-# sudo age-keygen -o /var/lib/sops-nix/key.txt
+# 通过 SOPS 编辑 secrets.yaml 中的 EasyTier 配置。
 sops:
   sudo EDITOR=nvim SOPS_AGE_KEY_FILE=/var/lib/sops-nix/key.txt sops secrets.yaml
 

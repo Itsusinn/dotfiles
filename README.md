@@ -2,6 +2,41 @@
 
 这套 Flake 管理一台 x86_64 桌面机。构建目标为 `nixos`，主机名为 `iHsin-Blackbox`，Home Manager 用户为 `ihsin`。在仓库根目录运行 `just` 查看命令列表，运行 `just build` 验证系统构建。
 
+准备重装时，先看[备份清单](#重装前先备份)，再按[恢复步骤](#从空白机器恢复)操作。
+
+## 配置索引
+
+| 要调整的内容 | 配置文件 |
+| --- | --- |
+| Flake 输入、软件源和模块接入 | [flake.nix](flake.nix) |
+| 系统软件包、账户、GPG Agent、Podman、交换空间和内存压力策略 | [configuration.nix](configuration.nix) |
+| 内核、Limine、Secure Boot 和 NTFS 挂载 | [system/boot.nix](system/boot.nix) |
+| Plasma、SDDM、输入法、音频、字体和 RustDesk | [system/desktop.nix](system/desktop.nix) |
+| 网卡、代理、Clash Verge 和 EasyTier | [system/network.nix](system/network.nix) |
+| Steam、Gamescope 和 GameMode | [system/gaming.nix](system/gaming.nix) |
+| 用户软件包和 Home Manager 模块 | [home.nix](home.nix) |
+| Git、Nushell、Fish、Starship 和 direnv | [home/shell.nix](home/shell.nix) |
+| 用户目录、登录自启、Baloo 索引和内存不足通知 | [home/desktop.nix](home/desktop.nix) |
+| MangoHud 显示项、显卡选择和帧率上限 | [home/MangoHud.conf](home/MangoHud.conf) |
+
+可复用的系统模块与维护中的软件包位于 [itsusinn-nixpkgs](itsusinn-nixpkgs)。子模块发布和锁文件更新流程见 [AGENTS.md](AGENTS.md)。
+
+## 日常维护
+
+| 命令 | 作用 |
+| --- | --- |
+| `just` 或 `just --list` | 列出可用命令 |
+| `just build` | 只构建系统，不激活、不生成 `result` |
+| `just update` | 更新 `flake.lock` 中的 Flake 输入，之后用 `just build` 验证 |
+| `just test` | 临时激活，保留下次启动的默认配置 |
+| `just switch` / `just boot` | 立即应用并设为默认 / 仅设为下次启动默认，`just reboot` 是 `boot` 的别名 |
+| `just clean` | 删除超过 7 天的非当前系统代，减少可回滚的版本 |
+| `just gc` | 只回收无引用的 Store 对象，保留各 profile 历史 |
+| `just sops-pq` | 将传统 age 接收者迁移到后量子混合密钥 |
+| `just sops` | 编辑 `secrets.yaml` 中的 EasyTier 配置 |
+
+`switch` 和 `boot` 接受可选的英文提交信息。先检查 `git diff` 与 `git diff --cached`。构建会使用已跟踪文件的工作区内容，传入信息后只在部署成功且暂存区未变化时提交全部已暂存变更。Limine 最多显示最近 3 个系统代，独立于 7 天的历史清理策略。
+
 ## 重装前先备份
 
 Git 能还原系统配置、软件包版本和已加密的文件。要恢复原来的身份、数据和登录状态，还需要以下内容。将敏感备份加密并与仓库分开保管，确认在旧机器不可用时仍能解密。
@@ -106,20 +141,3 @@ SSH 登录密钥仍由用户管理。若要迁入 SOPS，可用 `just sops` 将�
 命令在 root 的密钥文件中保留旧身份用于回滚，追加 ML-KEM-768 + X25519 混合身份。它会轮换数据密钥，用混合公钥重新加密 `secrets.yaml`，验证解密后同步更新 `.sops.yaml`。若在生成密钥后中断，重试会复用混合身份。若只有一个仓库文件已替换，先从同一提交恢复这两个文件再重试。
 
 迁移后立即重新离线备份完整的 `key.txt`，执行 `just build`，将 `.sops.yaml` 与 `secrets.yaml` 一起提交。历史提交仍含传统密文。要保护曾经存入历史的 EasyTier 凭据，还需协调各节点轮换凭据。
-
-## 日常维护
-
-| 命令 | 作用 |
-| --- | --- |
-| `just` 或 `just --list` | 列出可用命令 |
-| `just build` | 只构建系统，不激活、不生成 `result` |
-| `just test` | 临时激活，保留下次启动的默认配置 |
-| `just switch` / `just boot` | 立即应用并设为默认 / 仅设为下次启动默认，`just reboot` 是 `boot` 的别名 |
-| `just clean` | 删除超过 7 天的非当前系统代，减少可回滚的版本 |
-| `just gc` | 只回收无引用的 Store 对象，保留各 profile 历史 |
-| `just sops-pq` | 将传统 age 接收者迁移到后量子混合密钥 |
-| `just sops` | 编辑 `secrets.yaml` 中的 EasyTier 配置 |
-
-`switch` 和 `boot` 接受可选的英文提交信息。先检查 `git diff` 与 `git diff --cached`。构建会使用已跟踪文件的工作区内容，传入信息后只在部署成功且暂存区未变化时提交全部已暂存变更。Limine 最多显示最近 3 个系统代，独立于 7 天的历史清理策略。
-
-[system/gaming.nix](system/gaming.nix) 管理 Steam、Gamescope 和 GameMode。可复用的系统模块与维护中的软件包位于 [itsusinn-nixpkgs](itsusinn-nixpkgs)。模块修改和锁文件更新流程见 [AGENTS.md](AGENTS.md)。
