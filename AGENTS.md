@@ -17,7 +17,7 @@ This repository contains the NixOS system configuration (managed with a flake) f
 - `system/boot.nix` owns the kernel, Limine, Secure Boot and disk overrides. The Limine menu limit is independent of the age-based system profile cleanup.
 - `system/desktop.nix` owns KDE, SDDM, input, audio, fonts, printing, OBS and the RustDesk desktop account. RustDesk runs before login. SDDM uses password login and KDE's native PAM integration unlocks KWallet.
 - `system/network.nix` owns host networking, proxy, Clash Verge and the EasyTier secret template. `system/gaming.nix` owns Steam, Gamescope and GameMode.
-- `home.nix` owns Home Manager packages (including rustup), shell and application settings. Leave wallet preferences to KDE.
+- `home.nix` owns the Home Manager profile and packages (including rustup). `home/shell.nix` configures Git and shells. `home/desktop.nix` manages XDG settings, autostart, Baloo, OOM notifications and `home/MangoHud.conf`. Leave wallet preferences to KDE.
 - `hardware-configuration.nix` is generated. Regenerate and review it only when hardware or partitions change.
 - Edit encrypted EasyTier settings in `secrets.yaml` with `just sops`. Keep plaintext secrets and age/Secure Boot private keys outside Git and the Nix store.
 - `justfile` defines the operational commands below. Update `README.md` when restoration steps, external state, or maintenance commands change.

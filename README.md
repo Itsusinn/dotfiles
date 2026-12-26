@@ -41,7 +41,7 @@ findmnt /mnt/boot
 - 硬件或分区改变时，用 `nixos-generate-config --root /mnt --dir /tmp/blackbox-hardware` 生成候选配置。比较并按需更新 [hardware-configuration.nix](hardware-configuration.nix)，重点检查根分区、EFI、initrd 和数据盘。不要覆盖 [configuration.nix](configuration.nix)。
 - 在 [system/boot.nix](system/boot.nix) 核对 Zen 4 内核、Windows EFI 分区 GUID、两个 NTFS 挂载点和 `tmpfiles` 路径。若没有原数据盘，一并移除对应挂载、覆盖项和目录规则。`/home/ihsin/drive` 的设备来自硬件配置。
 - 在 [system/network.nix](system/network.nix) 核对网卡名、Wake-on-LAN、代理及 EasyTier 地址。新旧机器同时在线时避免重复使用相同的网络身份和地址。
-- 在 [home.nix](home.nix) 核对 MangoHud 的 GPU PCI 地址和帧率上限。原配置针对 RX 7900 XTX 与 240 Hz 显示器。
+- 在 [home/MangoHud.conf](home/MangoHud.conf) 核对 MangoHud 的 GPU PCI 地址和帧率上限。原配置针对 RX 7900 XTX 与 240 Hz 显示器。
 - 当前配置在 SDDM 等待密码登录，启用了 RustDesk 系统服务并关闭了系统防火墙。首次启动前在 [桌面配置](system/desktop.nix) 和 [网络配置](system/network.nix) 核对这些选择是否适合目标环境。
 
 ### 3. 准备密钥并安装
