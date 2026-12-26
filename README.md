@@ -79,7 +79,7 @@ rustup show active-toolchain
 
 ## PengVIn（可选）
 
-安装脚本单独保存在 `~/Games/pengvin/install.sh`，重装前请备份该目录。恢复脚本并应用 Home Manager 配置后，从 Plasma 的普通用户终端运行 `bash ~/Games/pengvin/install.sh`。脚本用 Podman 和 Distrobox 创建 Arch Linux 容器 `pengvin`，安装 AMD Vulkan 驱动和 Radicle，随后从 [PengVIn 仓库](https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b) 拉取并运行上游安装脚本。首次运行按提示创建 Radicle 身份，编译完成后从应用菜单启动。
+独立 flake 位于 `~/Games/pengvin`，重装前请单独备份。进入该目录后运行 `nix run .` 安装，或用 `nix develop` 进入维护环境。Home Manager 保留 Distrobox，供 Plasma 菜单在 flake 环境外调用。脚本用 Podman 和 Distrobox 创建 Arch Linux 容器 `pengvin`，安装 AMD Vulkan 驱动和 Radicle，随后从 [PengVIn 仓库](https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b) 拉取并运行上游安装脚本。首次运行按提示创建 Radicle 身份，编译完成后从应用菜单启动。
 
 Distrobox 默认共享宿主机家目录，上游脚本可读写其中的文件。容器、`~/.radicle` 中的身份与仓库、PengVIn 的用户数据均独立于 Nix 系统代。重装前单独安全备份身份密钥，勿提交到 Git。需要排查时运行 `distrobox enter -n pengvin -- /bin/bash`。
 
