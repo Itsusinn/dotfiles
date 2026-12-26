@@ -1,13 +1,10 @@
 {
   pkgs,
   pkgs-unstable,
-  llm-agents,
+  agentPackages,
   ...
 }:
 
-let
-  agentPackages = llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-in
 {
   imports = [
     ./home/desktop.nix
