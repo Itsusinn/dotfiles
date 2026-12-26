@@ -62,3 +62,7 @@ sops:
 # 将现有 age 密文迁移到 ML-KEM-768 + X25519，保留旧私钥用于回滚。
 sops-pq:
   bash scripts/sops-pq.sh
+
+# 使用当前用户的 Podman 创建 PengVIn 容器并运行上游安装程序。
+pengvin:
+  bash scripts/pengvin.sh

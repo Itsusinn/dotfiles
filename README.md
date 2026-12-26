@@ -77,6 +77,12 @@ rustup show active-toolchain
 - Home Manager 安装 `rustup`，工具链要单独安装。原机默认版本为 `1.99.1`，另装有 `stable` 和 `nightly`。按项目恢复所需组件、目标平台、Android SDK、容器和游戏库。
 - 若从安装环境的 `/etc/nixos` 部署，保留所做的硬件调整并在用户目录准备可写工作副本。用普通用户在该副本执行后续的 Git 与 `just` 操作。
 
+## PengVIn（可选）
+
+在应用 Home Manager 配置后，从 Plasma 的普通用户终端运行 `just pengvin`。脚本用 Podman 和 Distrobox 创建 Arch Linux 容器 `pengvin`，安装 AMD Vulkan 驱动和 Radicle，随后从 [PengVIn 仓库](https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b) 拉取并运行上游安装脚本。首次运行按提示创建 Radicle 身份，编译完成后从应用菜单启动。
+
+Distrobox 默认共享宿主机家目录，上游脚本可读写其中的文件。容器、`~/.radicle` 中的身份与仓库、PengVIn 的用户数据均独立于 Nix 系统代。重装前单独安全备份身份密钥，勿提交到 Git。需要排查时运行 `distrobox enter -n pengvin -- /bin/bash`。
+
 ## Git 签名与 SSH 密钥
 
 Git 默认用 OpenPGP 签署提交和标签，按 Git 邮箱 `sun@ihsin.dev` 选择密钥。部署后先恢复匹配的 GPG 私钥，再执行 `gpg --list-secret-keys sun@ihsin.dev`。如果没有旧密钥，运行以下命令并在 KDE 弹窗中设置口令。

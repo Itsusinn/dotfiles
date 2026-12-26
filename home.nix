@@ -70,6 +70,7 @@
     pnpm
     lsof
     podman-compose
+    distrobox
     gcc
     gnumake
     rustup
