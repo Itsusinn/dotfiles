@@ -1,5 +1,10 @@
 { lib, pkgs, ... }:
 
+let
+  mediaDir = "/run/media/ihsin";
+  steamDiskUuid = "293423CBF3A8CFE1";
+  steamMount = "${mediaDir}/${steamDiskUuid}";
+in
 {
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-zen4;
 
@@ -12,8 +17,8 @@
   };
 
   # Windows D: 盘（Steam 游戏库），挂载路径与 udisks 的默认路径保持一致。
-  fileSystems."/run/media/ihsin/293423CBF3A8CFE1" = {
-    device = "/dev/disk/by-uuid/293423CBF3A8CFE1";
+  fileSystems.${steamMount} = {
+    device = "/dev/disk/by-uuid/${steamDiskUuid}";
     fsType = "ntfs";
     options = [
       "x-systemd.automount"
@@ -26,8 +31,8 @@
   };
 
   systemd.tmpfiles.rules = [
-    "d /run/media/ihsin 0755 ihsin users -"
-    "d /run/media/ihsin/293423CBF3A8CFE1 0755 ihsin users -"
+    "d ${mediaDir} 0755 ihsin users -"
+    "d ${steamMount} 0755 ihsin users -"
   ];
 
   boot.loader.efi.canTouchEfiVariables = true;

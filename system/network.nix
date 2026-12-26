@@ -2,18 +2,23 @@
 
 {
   programs.fake-windows.enable = true;
-  networking.firewall.enable = false;
-  networking.hostName = "iHsin-Blackbox";
-  networking.networkmanager = {
-    enable = true;
-    dhcp = "dhcpcd";
+
+  networking = {
+    hostName = "iHsin-Blackbox";
+    firewall.enable = false;
+    networkmanager = {
+      enable = true;
+      dhcp = "dhcpcd";
+    };
+    interfaces.enp14s0 = {
+      useDHCP = true;
+      wakeOnLan.enable = true;
+    };
+    proxy = {
+      default = "http://127.0.0.1:7890";
+      noProxy = "127.0.0.1,localhost,::1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,.local,.lan";
+    };
   };
-  networking.interfaces."enp14s0" = {
-    useDHCP = true;
-    wakeOnLan.enable = true;
-  };
-  networking.proxy.default = "http://127.0.0.1:7890";
-  networking.proxy.noProxy = "127.0.0.1,localhost,::1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,.local,.lan";
 
   programs.clash-verge = {
     enable = true;
@@ -50,26 +55,16 @@
       owner = "root";
     };
     secrets = {
-      easytier-network-name = {
-        owner = "root";
-      };
-      easytier-network-secret = {
-        owner = "root";
-      };
-      easytier-private-peer-1 = {
-        owner = "root";
-      };
-      easytier-private-peer-2 = {
-        owner = "root";
-      };
-      easytier-private-peer-3 = {
-        owner = "root";
-      };
+      easytier-network-name.owner = "root";
+      easytier-network-secret.owner = "root";
+      easytier-private-peer-1.owner = "root";
+      easytier-private-peer-2.owner = "root";
+      easytier-private-peer-3.owner = "root";
     };
   };
-  services.easytier.enable = true;
-  services.easytier.instances = {
-    default = {
+  services.easytier = {
+    enable = true;
+    instances.default = {
       enable = true;
       configFile = config.sops.templates."easytier-config.toml".path;
     };

@@ -1,25 +1,29 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   i18n.defaultLocale = "zh_CN.UTF-8";
 
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "zh_CN.UTF-8";
-    LC_IDENTIFICATION = "zh_CN.UTF-8";
-    LC_MEASUREMENT = "zh_CN.UTF-8";
-    LC_MONETARY = "zh_CN.UTF-8";
-    LC_NAME = "zh_CN.UTF-8";
-    LC_NUMERIC = "zh_CN.UTF-8";
-    LC_PAPER = "zh_CN.UTF-8";
-    LC_TELEPHONE = "zh_CN.UTF-8";
-    LC_TIME = "zh_CN.UTF-8";
-  };
+  i18n.extraLocaleSettings = lib.genAttrs [
+    "LC_ADDRESS"
+    "LC_IDENTIFICATION"
+    "LC_MEASUREMENT"
+    "LC_MONETARY"
+    "LC_NAME"
+    "LC_NUMERIC"
+    "LC_PAPER"
+    "LC_TELEPHONE"
+    "LC_TIME"
+  ] (_: config.i18n.defaultLocale);
+
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
-    fcitx5 = {
-      addons = with pkgs; [ kdePackages.fcitx5-chinese-addons ];
-    };
+    fcitx5.addons = [ pkgs.kdePackages.fcitx5-chinese-addons ];
   };
 
   services.displayManager.sddm = {
@@ -53,9 +57,7 @@
   programs.firefox.enable = true;
   programs.obs-studio = {
     enable = true;
-    plugins = with pkgs.obs-studio-plugins; [
-      wlrobs
-    ];
+    plugins = [ pkgs.obs-studio-plugins.wlrobs ];
   };
 
   fonts = {
@@ -71,9 +73,18 @@
     ];
     fontconfig = {
       defaultFonts = {
-        monospace = [ "JetBrainsMono Nerd Font" "Sarasa Mono SC" ];
-        sansSerif = [ "Noto Sans CJK SC" "Sarasa Gothic SC" ];
-        serif = [ "Noto Serif CJK SC" "Sarasa Gothic SC" ];
+        monospace = [
+          "JetBrainsMono Nerd Font"
+          "Sarasa Mono SC"
+        ];
+        sansSerif = [
+          "Noto Sans CJK SC"
+          "Sarasa Gothic SC"
+        ];
+        serif = [
+          "Noto Serif CJK SC"
+          "Sarasa Gothic SC"
+        ];
         emoji = [ "Noto Color Emoji" ];
       };
       enable = true;
