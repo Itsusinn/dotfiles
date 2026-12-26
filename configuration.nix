@@ -51,6 +51,9 @@
     };
   };
 
+  # 允许 Pinentry 在 KDE 下显示“保存到密码管理器”选项。
+  systemd.user.services.gpg-agent.environment.PINENTRY_KDE_USE_WALLET = "1";
+
   programs.neovim = {
     enable = true;
     defaultEditor = true;

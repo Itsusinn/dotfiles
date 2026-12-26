@@ -87,7 +87,9 @@ gpg --quick-generate-key 'iHsin <sun@ihsin.dev>' ed25519 sign 2y
 
 在密钥就绪前，默认签名会使提交和打标签失败。离线备份私钥及吊销证书。要在 GitHub 上验签，用 `gpg --armor --export sun@ihsin.dev` 导出公钥并添加到 GitHub 账户。提交后用 `git verify-commit HEAD` 检查签名。
 
-GPG Agent 将口令缓存在内存中，空闲 8 小时或累计 24 小时后过期。缓存期间，同一用户下的进程可请求签名。离开电脑前可用 `gpgconf --reload gpg-agent` 清空缓存。
+GPG Agent 将口令缓存在内存中，空闲 8 小时或累计 24 小时后过期。缓存期间，同一用户下的进程可请求签名。可用 `gpgconf --reload gpg-agent` 清空内存缓存。
+
+若希望登录 Plasma 后自动解锁签名密钥，部署后重新登录，在首次签名的 Pinentry 弹窗中勾选“保存到密码管理器”并输入一次口令。KWallet 解锁后，GPG 可从钱包取回口令。清空内存缓存不会删除钱包中的口令。若要恢复手动输入，先在 KWalletManager 中删除该密钥的口令条目，再清空 GPG Agent 缓存。
 
 SSH 登录密钥仍由用户管理。若要迁入 SOPS，可用 `just sops` 将私钥作为 YAML 多行字符串写入 `ssh_main`，保留末尾换行。再在 `configuration.nix` 的 `sops` 块中声明 `secrets.ssh_main = { owner = "ihsin"; mode = "0400"; };`，部署后在对应 SSH 主机的配置中指定 `IdentityFile /run/secrets/ssh_main`。验证登录后再处理旧文件。系统级 sops-nix 负责解密，无需复制 root 的 age 私钥。
 
