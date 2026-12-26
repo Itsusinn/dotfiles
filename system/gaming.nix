@@ -22,5 +22,22 @@
     gamescopeSession.enable = false;
   };
   programs.gamescope.enable = true;
-  programs.gamemode.enable = true;
+  programs.gamemode = {
+    enable = true;
+    settings = {
+      general = {
+        renice = 10;
+        ioprio = 0;
+      };
+
+      # card0 是 7900X 核显，card1 是 RX 7900 XTX 独显。
+      # GPU 优化会强制独显进入 high 性能档，功耗和发热会上升，按 GameMode
+      # 要求显式接受该风险。
+      gpu = {
+        apply_gpu_optimisations = "accept-responsibility";
+        gpu_device = 1;
+        amd_performance_level = "high";
+      };
+    };
+  };
 }
