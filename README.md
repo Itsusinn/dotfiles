@@ -11,6 +11,7 @@
 | Flake 输入、软件源和模块接入 | [flake.nix](flake.nix) |
 | 系统软件包、账户、GPG Agent、Podman、交换空间和内存压力策略 | [configuration.nix](configuration.nix) |
 | 内核、Limine、Secure Boot 和 NTFS 挂载 | [system/boot.nix](system/boot.nix) |
+| 本地离线推理服务（Ollama Vulkan） | [system/ai.nix](system/ai.nix) |
 | Plasma、SDDM、输入法、音频、字体和 RustDesk | [system/desktop.nix](system/desktop.nix) |
 | 网卡、代理、Clash Verge 和 EasyTier | [system/network.nix](system/network.nix) |
 | Steam、Gamescope 和 GameMode | [system/gaming.nix](system/gaming.nix) |
