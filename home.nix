@@ -6,6 +6,31 @@
   ...
 }:
 
+let
+  # 默认关闭 Wine Wayland 驱动并固定 120 DPI，同时允许通过环境变量手动覆盖。
+  # 修正 link_launcher 对自身路径的解析，确保桌面快捷方式也指向包装后的入口。
+  forkGit = pkgs.symlinkJoin {
+    name = "fork";
+    paths = [ forkGitPackages.default ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      if [ -L "$out/bin" ]; then
+        rm "$out/bin"
+        mkdir -p "$out/bin"
+        for f in "${forkGitPackages.default}/bin"/*; do
+          ln -s "$f" "$out/bin/$(basename "$f")"
+        done
+      fi
+      rm "$out/bin/fork"
+      install -m 755 "${forkGitPackages.default}/bin/fork" "$out/bin/.fork-unwrapped"
+      substituteInPlace "$out/bin/.fork-unwrapped" \
+        --replace-fail 'package="''${package%/bin/fork}"' 'package="''${package%/bin/.fork-unwrapped}"'
+      makeWrapper "$out/bin/.fork-unwrapped" "$out/bin/fork" \
+        --set-default FORK_WAYLAND 0 \
+        --set-default FORK_DPI 120
+    '';
+  };
+in
 {
   imports = [
     ./home/desktop.nix
@@ -19,7 +44,7 @@
   home.packages = with pkgs; [
     # 桌面应用
     gitkraken
-    forkGitPackages.default
+    forkGit
     vscode
     google-chrome
     qq
