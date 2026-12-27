@@ -7,7 +7,7 @@
 }:
 
 let
-  # 默认关闭 Wine Wayland 驱动并固定 120 DPI，同时允许通过环境变量手动覆盖。
+  # 默认关闭 Wine Wayland 驱动并固定 150 DPI，同时允许通过环境变量手动覆盖。
   # 修正 link_launcher 对自身路径的解析，确保桌面快捷方式也指向包装后的入口。
   forkGit = pkgs.symlinkJoin {
     name = "fork";
@@ -27,7 +27,7 @@ let
         --replace-fail 'package="''${package%/bin/fork}"' 'package="''${package%/bin/.fork-unwrapped}"'
       makeWrapper "$out/bin/.fork-unwrapped" "$out/bin/fork" \
         --set-default FORK_WAYLAND 0 \
-        --set-default FORK_DPI 120
+        --set-default FORK_DPI 150
     '';
   };
 in
