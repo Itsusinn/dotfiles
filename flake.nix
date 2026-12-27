@@ -23,6 +23,9 @@
 
     # 保留上游测试过的 nixpkgs 版本，以复用 Numtide 的二进制缓存。
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    # 保留上游锁定的 nixpkgs 版本，以复用补丁 Wine 的 Cachix 二进制缓存。
+    fork-git-flake.url = "github:ben-page/fork_git_flake";
   };
 
   outputs =
@@ -57,6 +60,7 @@
               extraSpecialArgs = {
                 pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
                 agentPackages = inputs.llm-agents.packages.${system};
+                forkGitPackages = inputs.fork-git-flake.packages.${system};
               };
             };
           }

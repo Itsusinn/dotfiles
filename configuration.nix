@@ -24,10 +24,12 @@ in
     extra-substituters = [
       "https://cache.lantian.pub/lantian"
       "https://cache.numtide.com"
+      "https://fork-git-flake.cachix.org"
     ];
     extra-trusted-public-keys = [
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "fork-git-flake.cachix.org-1:eGXL0NI1ALtyerG+XH//PjtAK9zIwo38fPKCwmWkL5c="
     ];
   };
 

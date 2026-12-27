@@ -2,6 +2,7 @@
   pkgs,
   pkgs-unstable,
   agentPackages,
+  forkGitPackages,
   ...
 }:
 
@@ -18,6 +19,7 @@
   home.packages = with pkgs; [
     # 桌面应用
     gitkraken
+    forkGitPackages.default
     vscode
     google-chrome
     qq
