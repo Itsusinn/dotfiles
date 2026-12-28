@@ -6,7 +6,6 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ./system/ai.nix
     ./system/boot.nix
     ./system/desktop.nix
     ./system/gaming.nix
