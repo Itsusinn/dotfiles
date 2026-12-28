@@ -35,10 +35,16 @@
     settings.show_banner = false;
   };
 
-  programs.fish.enable = true;
+  programs.fish = {
+    enable = true;
+    interactiveShellInit = ''
+      set -g fish_greeting
+    '';
+  };
 
   programs.direnv = {
     enable = true;
+    enableFishIntegration = true;
     enableNushellIntegration = true;
   };
 }

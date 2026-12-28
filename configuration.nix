@@ -60,7 +60,7 @@ in
 
   users.users.ihsin = {
     isNormalUser = true;
-    shell = pkgs.nushell;
+    shell = pkgs.fish;
     description = "iHsin";
     extraGroups = [
       "networkmanager"
@@ -83,8 +83,8 @@ in
   };
   virtualisation.podman.enable = true;
 
-  # GameMode 通过 pkexec 调整 CPU governor 时会检查登录 shell 是否在 /etc/shells。
-  environment.shells = [ pkgs.nushell ];
+  # 启用系统级 Fish 支持并自动注册到 /etc/shells（GameMode 通过 pkexec 调整 CPU governor 时会校验登录 shell）。
+  programs.fish.enable = true;
 
   programs.gnupg.agent = {
     enable = true;
