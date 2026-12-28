@@ -34,8 +34,6 @@ in
       n-gpu-layers = 99;
       ctx-size = 32768;
       flash-attn = "on";
-      cache-type-k = "q8_0";
-      cache-type-v = "q8_0";
       # 将 11.52 GB Engram 查找表留在内存/NVMe mmap 按需读取，避免撑爆 24G 显存。
       override-tensor = "per_layer_token_embd=CPU";
       lazy-mode = "auto";
