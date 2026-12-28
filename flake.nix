@@ -32,10 +32,14 @@
     inputs@{ nixpkgs, ... }:
     let
       system = "x86_64-linux";
+      pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
     in
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
+        specialArgs = {
+          inherit pkgs-unstable;
+        };
 
         modules = [
           {
@@ -58,7 +62,7 @@
               users.ihsin = import ./home.nix;
               backupFileExtension = "backup";
               extraSpecialArgs = {
-                pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
+                inherit pkgs-unstable;
                 agentPackages = inputs.llm-agents.packages.${system};
                 forkGitPackages = inputs.fork-git-flake.packages.${system};
               };

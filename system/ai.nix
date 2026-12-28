@@ -1,10 +1,14 @@
 {
   config,
   lib,
-  pkgs,
+  pkgs-unstable,
   ...
 }:
 
+let
+  # 使用 nixpkgs-unstable 的 llama-cpp-rocm，及时跟进新版架构与特性而不影响主系统基线。
+  llamaCpp = pkgs-unstable.llama-cpp-rocm;
+in
 {
   # 本地离线推理与翻译服务（llama.cpp + ROCm，面向 RX 7900 XTX 24G 独显）。
   # 本机无 impermanence，/ 与 /var 位于同一块 915 GiB 持久化 ext4 分区，
@@ -12,12 +16,12 @@
   # llama-server 默认开启 --cors-origins '*'（未启用内置工具或 MCP 代理时），
   # 放行 Firefox 翻译扩展与本地回环跨域请求，并随 -hf 默认拉取配套 mmproj。
   environment.systemPackages = [
-    pkgs.llama-cpp-rocm
+    llamaCpp
   ];
 
   services.llama-cpp = {
     enable = true;
-    package = pkgs.llama-cpp-rocm;
+    package = llamaCpp;
     settings = {
       host = "127.0.0.1";
       port = 8080;
