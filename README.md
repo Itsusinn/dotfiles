@@ -16,7 +16,7 @@
 | 网卡、代理、Clash Verge 和 EasyTier | [system/network.nix](system/network.nix) |
 | Steam、Gamescope 和 GameMode | [system/gaming.nix](system/gaming.nix) |
 | 用户软件包和 Home Manager 模块 | [home.nix](home.nix) |
-| Git、Fish（默认）、Nushell、Starship 和 direnv | [home/shell.nix](home/shell.nix) |
+| Git、Fish、Starship 和 direnv | [home/shell.nix](home/shell.nix) |
 | 用户目录、登录自启、Baloo 索引和内存不足通知 | [home/desktop.nix](home/desktop.nix) |
 | MangoHud 显示项、显卡选择和帧率上限 | [home/MangoHud.conf](home/MangoHud.conf) |
 

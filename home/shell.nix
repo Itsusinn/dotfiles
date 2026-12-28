@@ -19,7 +19,6 @@
 
   programs.starship = {
     enable = true;
-    enableNushellIntegration = true;
     enableFishIntegration = true;
     settings = {
       add_newline = false;
@@ -27,12 +26,6 @@
       gcloud.disabled = true;
       line_break.disabled = true;
     };
-  };
-
-  programs.nushell = {
-    enable = true;
-    loadSessionVariables = true;
-    settings.show_banner = false;
   };
 
   programs.fish = {
@@ -45,6 +38,5 @@
   programs.direnv = {
     enable = true;
     enableFishIntegration = true;
-    enableNushellIntegration = true;
   };
 }
